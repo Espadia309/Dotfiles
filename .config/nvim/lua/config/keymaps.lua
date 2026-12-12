@@ -48,8 +48,8 @@ vim.keymap.set('n', '<leader>r', function()
                                                 vim.cmd("split | terminal ./.venv/bin/python main.py")
                                                 return
                                         end
-                                vim.cmd("split | terminal python main.py")
                                 end
+                                vim.cmd("split | terminal python main.py")
                         elseif string.find(obj.stdout, ".c") ~= nil then
                                 vim.cmd("CMakeRun")
                         elseif string.find(obj.stdout, ".rs") ~= nil then
@@ -59,4 +59,28 @@ vim.keymap.set('n', '<leader>r', function()
         end
 end)
 
+-- Quit a nvim page
 vim.keymap.set('n', '<leader>c', ":q<CR>", { desc = "quitting the current page"})
+
+-- Exit the current page
+vim.keymap.set('n', '<leader>g', [[<C-w>]])
+
+-- wrap selection between symbol
+vim.keymap.set('v', '<leader>r', function()
+        local user_input = vim.fn.input("Enter wrap symbol : ")
+        local symbol = {
+                ["("] = ")",
+                ["{"] = "}",
+                ["["] = "]",
+                ['"'] = '"',
+                ["'"] = "'",
+                ["<"] = ">",
+        }
+        for key, value in pairs(symbol) do
+                if key == user_input then
+                        local stuff = "c"..key..value.."<Esc>P"
+                        print(stuff)
+                        return stuff
+                end
+        end
+end, { expr = true })
